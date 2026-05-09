@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Financeiro — RendaControl</title>
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <h1>Financeiro</h1>
+          <p class="sub">Controle de receitas e despesas</p>
+        </div>
+        <div class="toolbar">
+          <select id="filtro-mes" class="input"></select>
+          <button type="button" id="btn-nova-despesa" class="btn-primary">＋ Nova Despesa</button>
+        </div>
+      </div>
+
+      <div id="erro" class="alert-err hidden"></div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <p class="kpi-label">Receita</p>
+          <p id="kpi-receita" class="kpi-valor text-green">—</p>
+          <p id="kpi-receita-sub" class="kpi-sub">—</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Despesas</p>
+          <p id="kpi-despesas" class="kpi-valor text-red">—</p>
+          <p id="kpi-despesas-sub" class="kpi-sub">—</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Lucro líquido</p>
+          <p id="kpi-lucro" class="kpi-valor">—</p>
+          <p id="kpi-lucro-sub" class="kpi-sub">—</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">A receber</p>
+          <p id="kpi-pendente" class="kpi-valor text-amber">—</p>
+          <p id="kpi-pendente-sub" class="kpi-sub">—</p>
+        </div>
+      </div>
+
+      <div id="painel-despesa" class="painel hidden">
+        <div class="painel-head">
+          <h3>Nova despesa</h3>
+          <button type="button" id="btn-fechar-painel" class="btn-ghost" aria-label="Fechar">✕</button>
+        </div>
+        <form id="form-despesa">
+          <div class="form-grid">
+            <div style="grid-column: span 2">
+              <label for="d-desc">Descrição</label>
+              <input id="d-desc" class="input" type="text" required placeholder="Ex: Adobe, combustível" />
+            </div>
+            <div>
+              <label for="d-valor">Valor (R$)</label>
+              <input id="d-valor" class="input" type="number" min="0" step="0.01" required />
+            </div>
+            <div>
+              <label for="d-data">Data</label>
+              <input id="d-data" class="input" type="date" required />
+            </div>
+            <div>
+              <label for="d-cat">Categoria</label>
+              <select id="d-cat" class="input">
+                <option>materiais</option>
+                <option>software</option>
+                <option>transporte</option>
+                <option>marketing</option>
+                <option>alimentacao</option>
+                <option>outros</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Salvar</button>
+              <button type="button" id="btn-cancelar-despesa" class="btn-ghost">Cancelar</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-table">
+          <h2>Serviços</h2>
+          <table id="tbl-servicos" class="tbl">
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Serviço</th>
+                <th class="td-right">Valor</th>
+                <th class="td-center">Situação</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="card-table">
+          <h2>Despesas</h2>
+          <table id="tbl-despesas" class="tbl">
+            <thead>
+              <tr>
+                <th>Descrição</th>
+                <th>Data</th>
+                <th>Categoria</th>
+                <th class="td-right">Valor</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/core.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/financeiro.js"></script>
+  </body>
+</html>

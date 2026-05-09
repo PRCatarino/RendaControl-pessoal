@@ -1,0 +1,4 @@
+.env.local
+backend/**/bin/
+backend/**/obj/
+.DS_Store

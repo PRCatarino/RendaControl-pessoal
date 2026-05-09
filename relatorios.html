@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Relatórios — RendaControl</title>
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <div id="nav"></div>
+
+    <div class="wrap">
+      <div class="page-head">
+        <div>
+          <h1>Relatórios</h1>
+          <p class="sub">Visão anual do seu negócio</p>
+        </div>
+        <select id="filtro-ano" class="input"></select>
+      </div>
+
+      <div id="erro" class="alert-err hidden"></div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <p class="kpi-label">Receita total</p>
+          <p id="sum-rec" class="kpi-valor text-green">—</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Total despesas</p>
+          <p id="sum-des" class="kpi-valor text-red">—</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Lucro líquido</p>
+          <p id="sum-luc" class="kpi-valor">—</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Margem média</p>
+          <p id="sum-mar" class="kpi-valor">—</p>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h2>Receita por mês</h2>
+        <div id="loading-chart" class="chart-loading">Carregando…</div>
+        <div id="chart-bars" class="chart-bars hidden"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-table">
+          <h2>Resumo mensal</h2>
+          <table id="tbl-meses" class="tbl">
+            <thead>
+              <tr>
+                <th>Mês</th>
+                <th class="td-right">Receita</th>
+                <th class="td-right">Despesas</th>
+                <th class="td-right">Lucro</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="card-table">
+          <h2>Top clientes</h2>
+          <div id="lista-clientes"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/core.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/relatorios.js"></script>
+  </body>
+</html>

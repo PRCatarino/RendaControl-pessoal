@@ -1,0 +1,11 @@
+@RendaControl.Api_HostAddress = http://localhost:5166
+
+GET {{RendaControl.Api_HostAddress}}/api/financeiro?ano=2026&mes=5
+x-user-id: demo-local
+
+###
+
+GET {{RendaControl.Api_HostAddress}}/api/relatorios?ano=2026
+x-user-id: demo-local
+
+###
